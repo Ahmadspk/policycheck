@@ -1,15 +1,15 @@
 {
-  "name": "genlayer-builder-contract-3",
+  "name": "policycheck",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "verify": "node verify-read.mjs"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
     "genlayer-js": "^2.2.1"
-  }
+  },
+  "type": "module"
 }

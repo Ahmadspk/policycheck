@@ -65,7 +65,7 @@ evidence.
   credential-sharing instructions), threshold 80, tolerance 10.
 
 Live audits and transaction hashes are recorded in
-`SUBMISSION-PACKAGE.md`, `deployment.json`, `test-results.json`, and
+`deployment.json`, `test-results.json`, and
 `test-results-2.json`.
 
 ## Interface
@@ -83,14 +83,11 @@ View:
 ## Reproduce
 
 ```bash
-npm install        # genlayer-js
-node deploy.mjs    # deploy + seed policy v1 (Studio test GEN)
-node test-flow.mjs # submit + run audit_1 (real docs URL)
-node extra-audit.mjs # control audit_2 (placeholder page)
+npm install          # genlayer-js
+node verify-read.mjs # read live stats, policy and audits (no key needed)
 ```
 
-Scripts read the deployer key from a local file outside this repo;
-no keys are committed. Studio test GEN only — no real funds.
+verify-read.mjs needs no key. No keys are committed. Studio test GEN only — no real funds.
 
 ## Design notes / limits
 
