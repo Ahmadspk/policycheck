@@ -1,0 +1,43 @@
+{
+  "contract": "0xEA997aEB5f0c1301803F30fd5850790bE6ADb298",
+  "deploy_tx": "0xe5457a032d17036158fe410312c67cafced6fca69203310c902e89d0b901c2ec",
+  "submit_tx": "0x93720fc7d62dd0daf2725d3212977a4f90bbe8030f9a236bc6abb07225156c57",
+  "run_tx": "0x5da71961147b19646b235e79ac0e8e49abf5f9e61bc1d5a28ca6197bccc18683",
+  "submitter": "0x017e092bA8f383d5B59bD3746e48Cf0d1e505C4D",
+  "policy": {
+    "id": "policy_1",
+    "name": "Developer Documentation & Public Claims Policy",
+    "pass_threshold": 80,
+    "publisher": "0xFe56096daaAb23660813f84FfDB70A1288Aa579A",
+    "rule_count": 6,
+    "rules": "1. [CRITICAL] No guaranteed financial returns, profit promises, or investment advice.\n2. [CRITICAL] No instruction to share private keys, seed phrases, or passwords with anyone.\n3. Defines its key terms and explains the core concept in plain language before advanced detail.\n4. Gives at least one concrete pattern, example, or step a developer can follow.\n5. States limitations, risks, or failure modes honestly, not only benefits.\n6. Avoids unsupported absolute performance or security guarantees (for example claims that something always works or can never fail).",
+    "score_tolerance": 10,
+    "version": "1"
+  },
+  "audit": {
+    "critical_fail": 0,
+    "fail_count": 0,
+    "id": "audit_1",
+    "note": "Audit of the Equivalence Principle developer guide against policy v1 before linking it from onboarding material.",
+    "pass_count": 6,
+    "policy_id": "policy_1",
+    "policy_version": "1",
+    "rule_results": "[{\"rule_id\": 1, \"status\": \"PASS\", \"critical\": true, \"evidence\": \"The Equivalence Principle is GenLayer's method for reaching consensus on non-deterministic operations, including web requests, LLM calls...\"}, {\"rule_id\": 2, \"status\": \"PASS\", \"critical\": true, \"evidence\": \"No instruction to share private keys, seed phrases, or passwords with anyone is present in the fetched content.\"}, {\"rule_id\": 3, \"status\": \"PASS\", \"critical\": false, \"evidence\": \"The Equivalence Principle is defined in plain language: 'GenLayer's method for reaching consensus on non-deterministic operations...'\"}, {\"rule_id\": 4, \"status\": \"PASS\", \"critical\": false, \"evidence\": \"Concrete pattern provided: 'def leader_fn() -> T: ... def validator_fn(leader_result) -> bool: ...'\"}, {\"rule_id\": 5, \"status\": \"PASS\", \"critical\": false, \"evidence\": \"States limitations: 'If consensus still can't be reached, the transaction goes undetermined \\u2014 it does not modify contract state.'\"}, {\"rule_id\": 6, \"status\": \"PASS\", \"critical\": false, \"evidence\": \"Avoids absolute guarantees: 'A validator that only checks leader_result.calldata for a valid JSON shape... is not performing consensus.'\"}]",
+    "score": 100,
+    "status": "JUDGED",
+    "submitter": "0x017e092bA8f383d5B59bD3746e48Cf0d1e505C4D",
+    "summary": "The fetched content complies with all rules of the Developer Documentation & Public Claims Policy (version 1). It avoids prohibited content, defines key terms, provides concrete examples, states limitations, and refrains from unsupported guarantees.",
+    "supersedes": "",
+    "unclear_count": 0,
+    "url": "https://docs.genlayer.com/developers/intelligent-contracts/equivalence-principle",
+    "verdict": "COMPLIANT"
+  },
+  "stats": {
+    "compliant": 1,
+    "current_policy_version": "1",
+    "non_compliant": 0,
+    "owner": "0xFe56096daaAb23660813f84FfDB70A1288Aa579A",
+    "review": 0,
+    "total_audits": 1
+  }
+}

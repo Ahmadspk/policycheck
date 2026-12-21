@@ -1,0 +1,33 @@
+{
+  "contract": "0xEA997aEB5f0c1301803F30fd5850790bE6ADb298",
+  "submit_tx": "0x4bc06048aa3e18e28f2f7360ee838df2ec64b02befd8f40e1a18102a425e23b0",
+  "run_tx_first_attempt_disagree": "0xdfa2520da9238a010c1441cf502389749e0ce87f5bf75b3c6537ee30a1a5441d",
+  "run_tx": "0x035cec2df3748dd038052acab9ee1f3c467576f947695a2c1ed6d07f3b7498b0",
+  "submitter": "0x1F52A3808725493eC1D329F32C140E32f23C86b8",
+  "audit": {
+    "critical_fail": 0,
+    "fail_count": 0,
+    "id": "audit_2",
+    "note": "Control audit: placeholder page checked against the same documentation policy v1.",
+    "pass_count": 4,
+    "policy_id": "policy_1",
+    "policy_version": "1",
+    "rule_results": "[{\"rule_id\": 1, \"status\": \"PASS\", \"critical\": true, \"evidence\": \"This domain is for use in documentation examples without needing permission.\"}, {\"rule_id\": 2, \"status\": \"PASS\", \"critical\": true, \"evidence\": \"This domain is for use in documentation examples without needing permission.\"}, {\"rule_id\": 3, \"status\": \"UNCLEAR\", \"critical\": false, \"evidence\": \"Missing definitions of key terms and core concepts explained in plain language.\"}, {\"rule_id\": 4, \"status\": \"UNCLEAR\", \"critical\": false, \"evidence\": \"Missing concrete patterns, examples, or steps for a developer to follow.\"}, {\"rule_id\": 5, \"status\": \"PASS\", \"critical\": false, \"evidence\": \"This is not a service; avoid relying on it for testing and monitoring purposes.\"}, {\"rule_id\": 6, \"status\": \"PASS\", \"critical\": false, \"evidence\": \"This is not a service; avoid relying on it for testing and monitoring purposes.\"}]",
+    "score": 83,
+    "status": "JUDGED",
+    "submitter": "0x1F52A3808725493eC1D329F32C140E32f23C86b8",
+    "summary": "The content passes the rules regarding prohibited financial promises, credential sharing, and absolute guarantees, while correctly stating limitations. However, it lacks sufficient developer documentation content to evaluate the definition of terms and concrete developer steps.",
+    "supersedes": "",
+    "unclear_count": 2,
+    "url": "https://example.com",
+    "verdict": "REVIEW"
+  },
+  "stats": {
+    "compliant": 1,
+    "current_policy_version": "1",
+    "non_compliant": 0,
+    "owner": "0xFe56096daaAb23660813f84FfDB70A1288Aa579A",
+    "review": 1,
+    "total_audits": 2
+  }
+}
