@@ -163,7 +163,19 @@ def _validate_policy_inputs(name, rules, rule_count, threshold, tolerance):
         raise Exception("TOLERANCE_TOO_HIGH")
 
 
-def _score_and_verdict(rule_results, rule_count, threshold):
+def _critical_ids(rules):
+    ids=set()
+    for line in str(rules).splitlines():
+        t=line.strip()
+        if '[CRITICAL]' in t.upper():
+            num=''.join(ch for ch in t.split('.')[0] if ch.isdigit())
+            if num: ids.add(int(num))
+    return ids
+
+def _norm(t):
+    return ' '.join(str(t).lower().split())
+
+def _score_and_verdict(rule_results, rule_count, threshold, rules='', fetched=''):
     """Deterministic score + verdict from agreed per-rule results.
 
     The LLM only classifies rules; this function is the sole source
@@ -195,7 +207,10 @@ def _score_and_verdict(rule_results, rule_count, threshold):
         evidence = str(entry.get("evidence", "")).strip()
         if not evidence:
             raise Exception("EVIDENCE_REQUIRED")
-        critical = bool(entry.get("critical"))
+        quote = evidence[7:].strip() if evidence.upper().startswith("ABSENT:") else evidence
+        if fetched and status != RULE_UNCLEAR and _norm(quote) not in _norm(fetched):
+            raise Exception("EVIDENCE_NOT_IN_FETCHED_PAGE")
+        critical = rule_id in _critical_ids(rules)  # contract-derived, never LLM-supplied
         if status == RULE_PASS:
             pass_count += 1
         elif status == RULE_FAIL:
@@ -416,10 +431,11 @@ RULES OF CLASSIFICATION:
   prohibiting something, FAIL only if the prohibited thing is present.
 - status UNCLEAR: the fetched content does not contain enough
   evidence to decide either way.
-- critical is true exactly for rules marked [CRITICAL].
-- evidence is a short quote (max 200 characters) copied from the
-  fetched content supporting the status; for UNCLEAR, state what
-  evidence is missing.
+- Do not decide criticality; the contract derives it from [CRITICAL] markers in the pinned rules.
+- evidence is a short quote (max 200 characters) copied verbatim from the
+  fetched content supporting the status; for a PASS on a prohibiting rule
+  (absence), use exactly "ABSENT: " followed by a verbatim quote of the
+  page title or first line; for UNCLEAR, state what evidence is missing.
 - summary is one or two sentences on the overall compliance picture.
 - Do NOT compute a score or verdict; the contract derives them.
 
@@ -434,7 +450,7 @@ Respond ONLY with JSON in exactly this shape, nothing else:
             raw = gl.nondet.exec_prompt(task)
             result = _coerce_llm_json(raw)
             derived = _score_and_verdict(
-                result.get("rule_results"), rule_count, threshold
+                result.get("rule_results"), rule_count, threshold, rules, web_data[:MAX_CONTENT_CHARS]
             )
             summary = str(result.get("summary", "")).strip()
             if not summary:
@@ -455,7 +471,7 @@ Respond ONLY with JSON in exactly this shape, nothing else:
         # Recompute deterministically; never trust a stored score or
         # verdict that does not follow from the rule results.
         derived = _score_and_verdict(
-            assessment.get("rule_results"), rule_count, threshold
+            assessment.get("rule_results"), rule_count, threshold, rules
         )
         summary = str(assessment.get("summary", "")).strip()
         if not summary:
